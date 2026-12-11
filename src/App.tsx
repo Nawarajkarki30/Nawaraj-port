@@ -1,73 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { Navbar } from './components/layout/Navbar';
-import { Footer } from './components/layout/Footer';
-import { HomePage } from './pages/HomePage';
-import { WorkPage } from './pages/WorkPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { ContactModal } from './components/contact/ContactModal';
-
-// Scroll restoration and hash anchor smooth scrolling
-function ScrollToTopAndHash() {
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname, hash]);
-
-  return null;
-}
-
-export function AppContent() {
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-
-  return (
-    <div className="min-h-screen bg-[#0D0E0C] text-[#F5F5EF] flex flex-col font-sans selection:bg-[#C7F36B] selection:text-[#0D0E0C]">
-      <ScrollToTopAndHash />
-      
-      {/* Global Architectural Navigation */}
-      <Navbar />
-
-      {/* Main Page Routing */}
-      <div className="flex-1">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/work" element={<WorkPage />} />
-          <Route path="/work/:id" element={<ProjectDetailPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </div>
-
-      {/* Global Minimal Luxury-Tech Footer */}
-      <Footer />
-
-      {/* Global Contact Modal */}
-      <ContactModal
-        isOpen={isContactModalOpen}
-        onClose={() => setIsContactModalOpen(false)}
-      />
-    </div>
-  );
-}
-
-export default function App() {
-  return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
-  );
-}
+import { FolioNav,FolioFooter,FolioHome,FolioWork,FolioDetail,FolioAbout,FolioServices,FolioContact,FolioLab,FolioNotFound } from './pages/EditorialPortfolio';
+import './editorial.css';
+function RouteEffects(){const {pathname,hash}=useLocation();useEffect(()=>{const titles:Record<string,string>={'/':'Developer & Product Builder','/work':'Selected work','/about':'About','/lab':'Workbench','/services':'Capabilities','/contact':'Contact'};document.title='Nawaraj Karki — '+(titles[pathname]||(pathname.startsWith('/work/')?'Project case study':'Portfolio'));if(hash){const el=document.getElementById(hash.slice(1));if(el){el.scrollIntoView();return;}}window.scrollTo({top:0,behavior:'instant'});},[pathname,hash]);return null;}
+export function AppContent(){return <><RouteEffects/><a className="skip-link" href="#main">Skip to main content</a><FolioNav/><Routes><Route path="/" element={<FolioHome/>}/><Route path="/work" element={<FolioWork/>}/><Route path="/work/:id" element={<FolioDetail/>}/><Route path="/about" element={<FolioAbout/>}/><Route path="/services" element={<FolioServices/>}/><Route path="/contact" element={<FolioContact/>}/><Route path="/lab" element={<FolioLab/>}/><Route path="*" element={<FolioNotFound/>}/></Routes><FolioFooter/></>;}
+export default function App(){return <BrowserRouter><AppContent/></BrowserRouter>;}
