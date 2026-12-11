@@ -18,17 +18,12 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npm run build
-      - name: Resolve patched router lock entries for review
-        run: |
-          npm install --package-lock-only --ignore-scripts --save-exact react-router-dom@7.18.5
-          node -e "const l=require('./package-lock.json'); console.log(JSON.stringify(Object.fromEntries(Object.entries(l.packages).filter(([k])=>k.includes('react-router'))),null,2))"
-          git restore package.json package-lock.json
       - name: Audit runtime dependencies
         run: npm audit --omit=dev --audit-level=high
-        continue-on-error: true
       - name: Install browser test harness
-        run: npm install --no-save --package-lock=false playwright@1.57.0
-      - run: npx playwright install --with-deps chromium
+        run: npm install --prefix /tmp/portfolio-qa --no-package-lock playwright@1.57.0
+      - run: ln -s /tmp/portfolio-qa/node_modules/playwright node_modules/playwright
+      - run: /tmp/portfolio-qa/node_modules/.bin/playwright install --with-deps chromium
       - run: node tests/portfolio-smoke.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
