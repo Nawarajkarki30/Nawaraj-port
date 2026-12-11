@@ -21,3 +21,10 @@
 @media(max-width:720px){.hero-copy h1{font-size:clamp(61px,16.8vw,112px)}.path-board{gap:2px}.path-board button{font-size:12px}.path-legend{gap:7px;font-size:9px}.path-lab .demo-top{font-size:9px}.nav-note{max-width:96px}.contact-form input,.contact-form textarea{font-size:16px}.page-title{overflow-wrap:break-word}}
 @media(max-width:360px){.wrap{width:calc(100% - 32px)}.nav-note{display:none}.hero-copy h1{font-size:61px}.demo-actions button{padding-inline:12px}.path-board button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.detail-content{animation:none}.path-board button{transition:none}}
+
+/* Client-facing editorial services section: no sales cards or decorative badges. */
+.client-section{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.client-section h2{margin:0 0 28px}.client-services{border-top:1px solid var(--line)}
+.client-services article{padding:20px 0 22px;border-bottom:1px solid var(--line)}.client-services .mono{color:var(--rust)}
+.client-services h3{font-size:clamp(23px,2.6vw,35px);margin:9px 0 10px}.client-services p{color:var(--muted);margin:0;font-size:15px}
+@media(max-width:720px){.client-section{grid-template-columns:1fr;gap:26px}}
